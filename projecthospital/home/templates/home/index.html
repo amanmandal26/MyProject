@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediCare Hospital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0a2540;
+      --teal: #0d9e75;
+      --teal-light: #e1f5ee;
+      --teal-mid: #1d9e75;
+      --white: #ffffff;
+      --off-white: #f7f9fc;
+      --gray: #6b7280;
+      --light-gray: #e5e7eb;
+      --text: #1a1a2e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 6%;
+      background: rgba(10, 37, 64, 0.97);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      letter-spacing: 0.5px;
+    }
+
+    .logo span { color: #5dcaa5; }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: #5dcaa5; }
+
+    .nav-btn {
+      background: var(--teal-mid);
+      color: white;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .nav-btn:hover { background: #0f6e56; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0a2540 0%, #0f3d60 60%, #0a4a52 100%);
+      display: flex;
+      align-items: center;
+      padding: 8rem 6% 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(13,158,117,0.15) 0%, transparent 70%);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -150px; left: -100px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(93,202,165,0.1) 0%, transparent 70%);
+    }
+
+    .hero-content {
+      max-width: 580px;
+      position: relative;
+      z-index: 2;
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(93,202,165,0.15);
+      border: 1px solid rgba(93,202,165,0.3);
+      color: #9fe1cb;
+      font-size: 0.82rem;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      background: #5dcaa5;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: #5dcaa5;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--teal-mid);
+      color: white;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: #0f6e56; transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,0.3);
+      color: white;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 400;
+      transition: border-color 0.2s, background 0.2s;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      border-color: #5dcaa5;
+      background: rgba(93,202,165,0.1);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat-item h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #5dcaa5;
+      font-weight: 600;
+    }
+
+    .stat-item p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 0;
+    }
+
+    /* SERVICES */
+    .services {
+      padding: 6rem 6%;
+      background: var(--off-white);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--teal-mid);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid var(--light-gray);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(10,37,64,0.1);
+    }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      background: var(--teal-light);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      font-size: 1.4rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card p {
+      font-size: 0.88rem;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* DOCTORS */
+    .doctors {
+      padding: 6rem 6%;
+      background: var(--white);
+    }
+
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .doctor-card {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--light-gray);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .doctor-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(10,37,64,0.08);
+    }
+
+    .doctor-avatar {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+
+    .doc-info {
+      padding: 1.2rem;
+      border-top: 1px solid var(--light-gray);
+    }
+
+    .doc-info h4 {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+
+    .doc-info p {
+      font-size: 0.82rem;
+      color: var(--teal-mid);
+    }
+
+    /* APPOINTMENT */
+    .appointment {
+      padding: 6rem 6%;
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .appointment::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(13,158,117,0.12) 0%, transparent 70%);
+    }
+
+    .appointment-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .appointment h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .appointment p {
+      color: rgba(255,255,255,0.6);
+      font-size: 1rem;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+
+    .appt-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .appt-form input,
+    .appt-form select {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: white;
+      padding: 0.85rem 1.2rem;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    .appt-form input::placeholder { color: rgba(255,255,255,0.4); }
+    .appt-form select option { background: var(--navy); color: white; }
+    .appt-form input:focus,
+    .appt-form select:focus { border-color: #5dcaa5; }
+
+    .appt-form .full-width { grid-column: 1 / -1; }
+
+    .appt-submit {
+      grid-column: 1 / -1;
+      background: var(--teal-mid);
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .appt-submit:hover { background: #0f6e56; transform: translateY(-1px); }
+
+    /* FOOTER */
+    footer {
+      background: #060f1c;
+      padding: 3rem 6%;
+      text-align: center;
+    }
+
+    footer p {
+      color: rgba(255,255,255,0.3);
+      font-size: 0.85rem;
+    }
+
+    footer .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: white;
+      margin-bottom: 0.8rem;
+    }
+
+    footer .footer-logo span { color: #5dcaa5; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Medi<span>Care</span></div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#doctors">Doctors</a></li>
+      <li><a href="#appointment">Appointment</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <button class="nav-btn">Emergency: 108</button>
+    <a href="http://127.0.0.1:8000/admin" class="nav-btn" style="text-decoration: none;">Login</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        Trusted Healthcare Since 1998
+      </div>
+      <h1>Your Health is Our <em>Greatest</em> Priority</h1>
+      <p>World-class medical care with compassion at the heart of everything we do. Expert doctors, advanced technology, and a commitment to your wellbeing.</p>
+      <div class="hero-btns">
+        <a href="#appointment" class="btn-primary">Book Appointment</a>
+        <a href="#services" class="btn-outline">Our Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <h3>25+</h3>
+          <p>Years of Service</p>
+        </div>
+        <div class="stat-item">
+          <h3>150+</h3>
+          <p>Expert Doctors</p>
+        </div>
+        <div class="stat-item">
+          <h3>50k+</h3>
+          <p>Patients Treated</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-header">
+      <span class="section-tag">What We Offer</span>
+      <h2>Comprehensive Medical Services</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🫀</div>
+        <h3>Cardiology</h3>
+        <p>Advanced heart care with state-of-the-art diagnostics and treatment.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🧠</div>
+        <h3>Neurology</h3>
+        <p>Expert neurological care for brain, spine, and nervous system conditions.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🦴</div>
+        <h3>Orthopedics</h3>
+        <p>Comprehensive bone, joint, and muscle treatment and rehabilitation.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">👶</div>
+        <h3>Pediatrics</h3>
+        <p>Specialized care for infants, children, and adolescents with warmth.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔬</div>
+        <h3>Pathology</h3>
+        <p>Accurate lab diagnostics with fast turnaround for reliable results.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚑</div>
+        <h3>Emergency Care</h3>
+        <p>24/7 emergency services with rapid response and critical care teams.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCTORS -->
+  <section class="doctors" id="doctors">
+    <div class="section-header">
+      <span class="section-tag">Our Team</span>
+      <h2>Meet Our Expert Doctors</h2>
+    </div>
+    <div class="doctors-grid">
+      <div class="doctor-card">
+        <div class="doctor-avatar" style="background: #e1f5ee;">👨‍⚕️</div>
+        <div class="doc-info">
+          <h4>Dr. Rajesh Kumar</h4>
+          <p>Cardiologist — 18 yrs exp.</p>
+        </div>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-avatar" style="background: #eeedfe;">👩‍⚕️</div>
+        <div class="doc-info">
+          <h4>Dr. Priya Sharma</h4>
+          <p>Neurologist — 14 yrs exp.</p>
+        </div>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-avatar" style="background: #faeeda;">👨‍⚕️</div>
+        <div class="doc-info">
+          <h4>Dr. Anil Mehta</h4>
+          <p>Orthopedic — 20 yrs exp.</p>
+        </div>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-avatar" style="background: #fbeaf0;">👩‍⚕️</div>
+        <div class="doc-info">
+          <h4>Dr. Sunita Rao</h4>
+          <p>Pediatrician — 12 yrs exp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPOINTMENT -->
+  <section class="appointment" id="appointment">
+    <div class="appointment-inner">
+      <span class="section-tag" style="color:#9fe1cb;">Book a Visit</span>
+      <h2>Schedule Your Appointment</h2>
+      <p>Fill in the form below and our team will confirm your appointment within 2 hours.</p>
+      <form class="appt-form" onsubmit="return false;">
+        <input type="text" placeholder="Your Full Name" />
+        <input type="tel" placeholder="Phone Number" />
+        <input type="email" placeholder="Email Address" class="full-width" />
+        <select>
+          <option value="" disabled selected>Select Department</option>
+          <option>Cardiology</option>
+          <option>Neurology</option>
+          <option>Orthopedics</option>
+          <option>Pediatrics</option>
+          <option>Emergency</option>
+        </select>
+        <input type="date" />
+        <button type="submit" class="appt-submit full-width">Confirm Appointment</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Medi<span>Care</span> Hospital</div>
+    <p>123 Health Avenue, Bengaluru, Karnataka — 560001</p>
+    <p style="margin-top: 0.4rem;">© 2026 MediCare Hospital. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
